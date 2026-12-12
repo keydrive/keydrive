@@ -750,11 +750,15 @@ func GetFileCategory(name string, mimeType string, isDir bool) (model.Category, 
 
 	// Check if the mime type has a known prefix.
 	mimeTypePart := mimeType
-	for dotIndex := strings.LastIndex(mimeTypePart, "."); dotIndex != -1; mimeTypePart = mimeTypePart[0:dotIndex] {
+	for {
 		if cat, ok := MimeToCategory[mimeTypePart]; ok {
 			return cat, mimeType
 		}
-		dotIndex = strings.LastIndex(mimeTypePart, ".")
+		dotIndex := strings.LastIndex(mimeTypePart, ".")
+		if dotIndex == -1 {
+			break
+		}
+		mimeTypePart = mimeTypePart[:dotIndex]
 	}
 
 	return model.CategoryBinary, mimeType

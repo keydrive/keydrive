@@ -20,6 +20,9 @@ var categoryTests = []struct {
 	{"unknown", "", false, model.CategoryBinary, ""},
 	{"uppercase.JPG", "", false, model.CategoryImage, "image/jpeg"},
 	{"excel_template.xltx", "", false, model.CategoryDocument, "application/vnd.openxmlformats-officedocument.spreadsheetml.template"},
+	// Dotted mime types without any matching prefix must not panic.
+	{"file.bin", "application/vnd.unknown.thing", false, model.CategoryBinary, "application/vnd.unknown.thing"},
+	{"file.bin", "application/x.unknown", false, model.CategoryBinary, "application/x.unknown"},
 }
 
 func TestGetFileCategory(t *testing.T) {
